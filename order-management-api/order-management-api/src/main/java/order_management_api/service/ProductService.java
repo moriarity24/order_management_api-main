@@ -33,5 +33,10 @@ public class ProductService {
         repository.save(product);
         return product;
     }
+    public Boolean deleteProduct(Long id){
+        Product product = repository.findById(id).orElseThrow(()-> new ProductNotFoundException("Product with product id " + id + " Not Found"));
+        repository.delete(product);
+        return true;
+    }
 
 }

@@ -2,6 +2,7 @@ package order_management_api.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,5 +37,10 @@ public class ProductController {
     public ResponseEntity<Product>createProduct(@Valid @RequestBody ProductRequest req){
         Product product = service.createProduct(req);
         return ResponseEntity.status(201).body(product);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Boolean>deleteProduct(@PathVariable Long id){
+        return ResponseEntity.status(200).body(service.deleteProduct(id));
     }
 }

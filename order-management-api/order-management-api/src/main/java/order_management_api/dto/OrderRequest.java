@@ -5,7 +5,6 @@ import java.util.List;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-
 public class OrderRequest {
 
     @NotNull
@@ -14,6 +13,8 @@ public class OrderRequest {
     @NotEmpty
     @Valid
     private List<OrderItemRequest> items;
+
+    //private User user;
 
     public OrderRequest() {
     }

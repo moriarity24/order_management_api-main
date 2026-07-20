@@ -39,7 +39,10 @@ public class OrderService {
         this.productRepository = productRepository;
         this.orderRepository = orderRepository;
     }
-    
+    public List<Order> getOrdersByUserId(User user){
+       User users = userRepository.findById(user.getId()).orElseThrow(()-> new UserNotFoundException("User with user id " + user.getId() + " Not Found"));
+       return orderRepository.findByUser(users);
+    }
     public List<Order>getAllOrders()
     {
         return orderRepository.findAll();
